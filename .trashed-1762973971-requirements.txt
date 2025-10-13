@@ -1,0 +1,6 @@
+Flask>=2.0
+python-docx>=0.8.11
+qrcode>=7.3
+Pillow>=8.0
+WeasyPrint>=57.0  # optional, needed for PDF export
+gunicorn>=20.0

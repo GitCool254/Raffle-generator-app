@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Admin - Generated Tickets</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Generated Raffle Tickets</h1>
+    {% if data %}
+    <table class="data-table">
+      <thead><tr><th>Timestamp (UTC)</th><th>Name</th><th>Raffle Number</th><th>Download</th></tr></thead>
+      <tbody>
+      {% for row in data %}
+      <tr>
+        <td>{{ row.timestamp }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.raffle_number }}</td>
+        <td><a href="{{ url_for('downloaded_file', filename='raffle_' + row.raffle_number + '.docx') }}">DOCX</a> |
+            <a href="{{ url_for('downloaded_file', filename='raffle_' + row.raffle_number + '.pdf') }}">PDF</a></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No tickets generated yet.</p>
+    {% endif %}
+    <p style="margin-top:12px;"><a href="{{ url_for('index') }}">Back to generator</a></p>
+  </div>
+</body>
+</html>
