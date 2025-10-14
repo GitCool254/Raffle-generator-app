@@ -6,3 +6,9 @@ WeasyPrint>=57.0  # optional, needed for PDF export
 gunicorn>=20.0
 beautifulsoup4
 html5lib
+fpdf==1.7.2
+Flask
+weasyprint
+fpdf
+python-docx
+gunicorn

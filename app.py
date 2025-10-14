@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, send_file, redirect, url_for, flash, send_from_directory
+from fpdf import FPDF
 from io import BytesIO
 from docx import Document
 from docx.shared import Inches
@@ -13,7 +14,7 @@ except Exception:
     WEASYPRINT_AVAILABLE = False
 
 HERE = Path(__file__).parent
-TEMPLATE_PATH = HERE / "templates_doc" / "Goodwillstores_Raffle_Card_Template_PLACEHOLDER.docx"
+TEMPLATE_PATH = HERE / "templates_doc/Goodwillstores_Raffle_Card_DarkGrey_Bordered_Template.docx"
 OUTPUT_DIR = HERE / "output"
 DATA_FILE = OUTPUT_DIR / "raffle_data.csv"
 OUTPUT_DIR.mkdir(exist_ok=True)
@@ -105,7 +106,6 @@ def build_qr_image_bytes(name: str, raffle_number: str) -> bytes:
     bio.seek(0)
     return bio.getvalue()
 
-
 def log_ticket(name, raffle_number):
     header = ['timestamp','name','raffle_number']
     exists = DATA_FILE.exists()
@@ -174,7 +174,19 @@ def downloaded_file(filename):
     path = OUTPUT_DIR / filename
     if path.exists():
         return send_file(str(path), as_attachment=True, download_name=filename)
-    return "File not found", 404
+from flask import make_response
+
+@app.route("/generate-pdf")
+def generate_pdf():
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Arial", size=16)
+    pdf.cell(200, 10, txt="🎉 PDF Generated Successfully!", ln=True, align="C")
+
+    response = make_response(pdf.output(dest='S').encode('latin1'))
+    response.headers['Content-Type'] = 'application/pdf'
+    response.headers['Content-Disposition'] = 'inline; filename=generated.pdf'
+    return response404
 
 
 if __name__ == "__main__":
