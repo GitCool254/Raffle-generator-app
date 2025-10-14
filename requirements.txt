@@ -4,3 +4,5 @@ qrcode>=7.3
 Pillow>=8.0
 WeasyPrint>=57.0  # optional, needed for PDF export
 gunicorn>=20.0
+beautifulsoup4
+html5lib
